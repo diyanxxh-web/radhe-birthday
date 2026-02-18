@@ -1,0 +1,270 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Radhe ❤️ | Sugam</title>
+<style>
+body, html {margin:0;padding:0;overflow:hidden;font-family:'Brush Script MT',cursive;background:black;color:white;}
+*{box-sizing:border-box;}
+
+/* Slideshow Background */
+.bg{position:fixed;width:100%;height:100%;z-index:-3;}
+.slide{position:absolute;width:100%;height:100%;background-size:cover;background-position:center;opacity:0;animation:fade 18s infinite;}
+.slide:nth-child(1){background-image:url('photo1.jpg');animation-delay:0s;}
+.slide:nth-child(2){background-image:url('photo2.jpg');animation-delay:6s;}
+.slide:nth-child(3){background-image:url('photo3.jpg');animation-delay:12s;}
+@keyframes fade{0%{opacity:0;}8%{opacity:1;}30%{opacity:1;}38%{opacity:0;}100%{opacity:0;}}
+
+/* Overlay */
+.overlay{position:fixed;width:100%;height:100%;background:rgba(0,0,0,0.6);z-index:-2;}
+
+/* Parda Opening */
+#curtainLeft, #curtainRight{
+    position:fixed;top:0;width:50%;height:100%;background:red;z-index:10;
+}
+#curtainLeft{left:0;}
+#curtainRight{right:0;}
+#openBtn{text-align:center;margin-top:40%;font-size:2em;padding:20px 40px;border:none;border-radius:20px;background:#ff4e91;color:white;cursor:pointer;}
+
+/* Pages */
+.page{display:none;position:absolute;top:50%;left:50%;transform:translate(-50%,-50%);width:80%;text-align:center;}
+.active{display:block;}
+input{padding:10px;margin-top:10px;border-radius:20px;border:none;}
+button{padding:12px 25px;border-radius:25px;border:none;background:#ff4e91;color:white;margin-top:15px;cursor:pointer;}
+
+/* Star background for sky name */
+.star{position:absolute;width:2px;height:2px;background:white;animation:twinkle 2s infinite alternate;}
+@keyframes twinkle{from{opacity:0.3;}to{opacity:1;}}
+
+/* Heart game */
+.heart{position:absolute;font-size:25px;cursor:pointer;}
+
+/* Ring box */
+.ring-box{width:120px;height:80px;margin:auto;position:relative;cursor:pointer;}
+.box{width:120px;height:60px;background:#8b0000;position:absolute;bottom:0;border-radius:10px;}
+.lid{width:120px;height:40px;background:#a52a2a;position:absolute;top:0;border-radius:10px 10px 0 0;transform-origin:bottom;transition:transform 1s ease;}
+.diamond{position:absolute;top:15px;left:50%;transform:translateX(-50%) scale(0);font-size:35px;transition:transform 1s ease 0.8s;}
+.ring-box.open .lid{transform:rotateX(120deg);}
+.ring-box.open .diamond{transform:translateX(-50%) scale(1.2);}
+
+/* Flower rain */
+.flower{position:absolute;font-size:25px;animation:fall linear forwards;}
+@keyframes fall{0%{top:-50px;}100%{top:100%;opacity:0;}}
+
+/* Birthday big text */
+#birthdayText{font-size:4em;margin-top:20px;text-shadow:2px 2px 10px gold;}
+
+/* Cake */
+#cake{margin-top:30px;font-size:3em;cursor:pointer;}
+#appreciation{display:none;text-align:left;line-height:1.6em;margin-top:30px;font-size:1.3em;}
+#poem{display:none;margin-top:20px;font-size:1.4em;}
+</style>
+</head>
+<body>
+
+<audio id="song" src="song.mp3" loop></audio>
+
+<!-- Slideshow -->
+<div class="bg">
+<div class="slide"></div>
+<div class="slide"></div>
+<div class="slide"></div>
+</div>
+<div class="overlay"></div>
+
+<!-- Parda opening -->
+<div id="curtainLeft"></div>
+<div id="curtainRight"></div>
+<button id="openBtn" onclick="openCurtains()">Open ❤️</button>
+
+<!-- PAGE 1 Name Input -->
+<div class="page" id="p1">
+<h1>Radhe ❤️</h1>
+<p>Type your love's name</p>
+<input id="nameInput"><br>
+<button onclick="checkName()">Continue</button>
+<p id="nameMsg"></p>
+</div>
+
+<!-- PAGE 2 Upload Picture -->
+<div class="page" id="p2">
+<h1>Upload your boyfriend's picture 📸</h1>
+<input type="file" accept="image/*" onchange="previewImage(event)"><br>
+<img id="preview" style="max-width:200px;margin-top:15px;border-radius:15px;"><br>
+<button onclick="nextPage('p3')">Continue</button>
+</div>
+
+<!-- PAGE 3 DOB -->
+<div class="page" id="p3">
+<h1>Enter Sugam's DOB 💌</h1>
+<input id="dobInput" placeholder="DD-MM-YYYY"><br>
+<button onclick="checkDOB()">Continue</button>
+<p id="dobMsg"></p>
+</div>
+
+<!-- PAGE 4 Heart Mini Game -->
+<div class="page" id="p4">
+<h1>Catch 5 hearts in 10 seconds ❤️</h1>
+<p id="score">Hearts: 0</p>
+</div>
+
+<!-- PAGE 5 Ring Box -->
+<div class="page" id="p5">
+<div class="ring-box" onclick="openRingBox()">
+<div class="lid"></div>
+<div class="box"></div>
+<div class="diamond">💎</div>
+</div>
+</div>
+
+<!-- PAGE 6 Birthday Wish -->
+<div class="page" id="p6">
+<h1 id="birthdayText">Happy Birthday Radhe 🎉</h1>
+<p id="skyName" style="font-size:2em;"></p>
+<div id="cake">🎂 Click to cut the cake</div>
+</div>
+
+<!-- Appreciation + Poem -->
+<div id="appreciation">
+<p>
+Radhe, my love, over the past two years, every moment with you has been magical. Your laughter is the melody to my heart, your smile the brightest light in my world. We have grown together, shared dreams, faced challenges, and yet, our bond remains unbreakable. Your compassion, your beauty, your intelligence, and your endless patience continue to amaze me daily. I admire your courage and the way you light up every room with your presence. Thank you for being my best friend, my partner, and my everything. I promise to cherish you, support you, and love you endlessly. You are my home, my peace, and my greatest joy. You make every day an adventure, every challenge worthwhile, and every memory unforgettable. With you, life is complete. Radhe, you are the dream I never want to wake from. I love you more than words can ever capture. ❤️💖🌸✨
+</p>
+</div>
+
+<div id="poem">
+<p>
+Radhe, your eyes shine brighter than the stars above,  
+Your smile, a beacon of warmth, a symbol of love.  
+The moon envies your glow, the sun your light,  
+Even flowers bow in awe at your sight. 🌸🌟  
+
+तुम मेरी धड़कन हो, मेरी दुनिया की रोशनी,  
+हर पल तुम्हारे बिना लगता है सुनी।  
+तुम मेरे हर ख्वाब की सच्चाई,  
+मेरा प्यार, मेरा जीवन, मेरी चाहत की परिभाषा। 💖  
+
+With every heartbeat, I whisper your name,  
+Through every storm, our love stays the same.  
+Forever and always, my Radhe, my heart,  
+From this moment, till the end, never to part. 💕✨
+</p>
+</div>
+
+<script>
+// Curtains open
+function openCurtains(){
+document.getElementById("song").play();
+document.getElementById("curtainLeft").style.transition="2s";
+document.getElementById("curtainRight").style.transition="2s";
+document.getElementById("curtainLeft").style.left="-50%";
+document.getElementById("curtainRight").style.right="-50%";
+document.getElementById("openBtn").style.display="none";
+setTimeout(()=>{nextPage("p1");},2000);
+}
+
+// Helper
+function show(id){document.querySelectorAll(".page").forEach(p=>p.classList.remove("active"));document.getElementById(id).classList.add("active");}
+function nextPage(id){show(id);}
+
+// Name check
+function checkName(){
+let val=document.getElementById("nameInput").value;
+if(val==="Sugam"){nextPage("p2");}
+else{
+document.getElementById("nameMsg").innerHTML="Radhe… are you forgetting someone important? 😌";
+setTimeout(()=>nextPage("p2"),2000);
+}}
+
+// Preview picture
+function previewImage(event){
+let reader=new FileReader();
+reader.onload=function(){document.getElementById("preview").src=reader.result;}
+reader.readAsDataURL(event.target.files[0]);
+}
+
+// DOB check
+function checkDOB(){
+let val=document.getElementById("dobInput").value;
+if(val==="01-06-2009"){startHeartGame();}
+else{
+document.getElementById("dobMsg").innerHTML="Hmm… maybe you need to know your Sugam a little more 💭";
+setTimeout(startHeartGame,2500);
+}}
+
+// Heart Game
+let score=0;
+function startHeartGame(){
+nextPage("p4");
+let timer=10;
+let interval=setInterval(()=>{
+let heart=document.createElement("div");
+heart.className="heart";
+heart.innerHTML="❤️";
+heart.style.top=Math.random()*80+"%";
+heart.style.left=Math.random()*80+"%";
+heart.onclick=function(){score++;document.getElementById("score").innerText="Hearts: "+score;heart.remove();}
+document.body.appendChild(heart);
+setTimeout(()=>heart.remove(),1500);
+},800);
+
+setTimeout(()=>{
+clearInterval(interval);
+if(score>=5){nextPage("p5");}else{nextPage("p5");} // continue anyway
+},10000);
+}
+
+// Ring Box
+function openRingBox(){
+let box=document.querySelector(".ring-box");
+box.classList.add("open");
+setTimeout(()=>{
+flowerRain();nextPage("p6");showBirthday();
+},1500);
+}
+
+// Flower rain
+function flowerRain(){
+for(let i=0;i<100;i++){
+let f=document.createElement("div");f.className="flower";f.innerHTML="🌸";
+f.style.left=Math.random()*100+"%";
+f.style.animationDuration=(Math.random()*2+2)+"s";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),4000);
+}
+}
+
+// Birthday + Sky name + Cake
+function showBirthday(){
+document.getElementById("skyName").innerText="Radhe 💖";
+document.getElementById("cake").onclick=function(){
+fireworks();showAppreciation();
+}
+fireworks();
+}
+
+// Fireworks
+function fireworks(){
+for(let i=0;i<50;i++){
+let f=document.createElement("div");
+f.innerHTML="✨";
+f.style.position="absolute";
+f.style.fontSize="25px";
+f.style.left=Math.random()*100+"%";
+f.style.top=Math.random()*100+"%";
+document.body.appendChild(f);
+setTimeout(()=>f.remove(),2000);
+}
+}
+
+// Appreciation + Poem
+function showAppreciation(){
+document.getElementById("appreciation").style.display="block";
+document.getElementById("poem").style.display="block";
+flowerRain();
+fireworks();
+}
+
+</script>
+</body>
+</html>
